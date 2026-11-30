@@ -23,14 +23,14 @@
   .wrap{max-width:1600px;width:100%;margin:0 auto}
   .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .logo{
-    width:38px;height:38px;border-radius:10px;flex:none;background:rgba(255,255,255,.14);
+    width:40px;height:40px;border-radius:10px;flex:none;background:rgba(255,255,255,.14);
     border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;
-    font-size:19px;font-weight:800;
+    font-size:21px;font-weight:800;
   }
-  h1{font-size:19px;margin:0;font-weight:800;letter-spacing:.5px}
-  .subtitle{margin:2px 0 0;font-size:11.5px;color:#c9daf3}
+  h1{font-size:23px;margin:0;font-weight:800;letter-spacing:.5px}
+  .subtitle{margin:3px 0 0;font-size:12.5px;color:#c9daf3}
   .meta{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-  .chip{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);
+  .chip{font-size:12px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.12);
     border:1px solid rgba(255,255,255,.18);color:#eaf2ff}
   .chip b{color:#fff}
 
@@ -38,10 +38,10 @@
     padding:0 12px;display:flex;gap:8px;overflow-x:auto}
   .group{
     flex:0 0 auto;cursor:pointer;user-select:none;border:none;background:transparent;font:inherit;
-    font-size:14px;font-weight:700;color:var(--muted);padding:11px 18px;white-space:nowrap;
+    font-size:16.5px;font-weight:700;color:var(--muted);padding:12px 20px;white-space:nowrap;
     border-bottom:3px solid transparent;transition:.15s;
   }
-  .group small{font-size:10.5px;font-weight:500;color:#9aa8bc;margin-left:7px}
+  .group small{font-size:11.5px;font-weight:500;color:#9aa8bc;margin-left:7px}
   .group:hover{color:var(--ink);background:#f7f9fc}
   .group.active{color:var(--accent);border-bottom-color:var(--accent)}
   .group.active small{color:#7b93b8}
@@ -50,10 +50,10 @@
     padding:0 12px;display:flex;gap:6px;overflow-x:auto}
   .tab{
     flex:0 0 auto;cursor:pointer;user-select:none;border:1px solid transparent;background:transparent;
-    font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);
-    padding:8px 14px;margin:6px 0;border-radius:999px;white-space:nowrap;transition:.15s;
+    font:inherit;font-size:14px;font-weight:600;color:var(--muted);
+    padding:9px 15px;margin:6px 0;border-radius:999px;white-space:nowrap;transition:.15s;
   }
-  .tab small{font-size:10px;font-weight:400;color:#9aa8bc;margin-left:6px}
+  .tab small{font-size:11px;font-weight:400;color:#9aa8bc;margin-left:6px}
   .tab:hover{color:var(--ink);background:#eef3fa}
   .tab.active{color:#fff;background:var(--accent);border-color:var(--accent)}
   .tab.active small{color:#dce8ff}
@@ -65,18 +65,18 @@
   .pane.active{display:block}
   iframe{width:100%;height:100%;border:0;display:block;background:#fff}
   .loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    color:var(--muted);font-size:13px;background:#fff;z-index:1}
+    color:var(--muted);font-size:14px;background:#fff;z-index:1}
   .pane.loaded .loader{display:none}
   .empty-state{position:absolute;inset:0;display:flex;flex-direction:column;
     align-items:center;justify-content:center;text-align:center;background:#fff;padding:24px}
-  .empty-state h2{margin:0 0 10px;font-size:20px;color:var(--ink)}
-  .empty-state p{margin:0;font-size:13px;color:var(--muted)}
+  .empty-state h2{margin:0 0 10px;font-size:22px;color:var(--ink)}
+  .empty-state p{margin:0;font-size:14px;color:var(--muted)}
 
   @media(max-width:700px){
     .meta{display:none}
-    h1{font-size:16px}
-    .group{padding:9px 12px;font-size:13px}
-    .tab{padding:6px 11px;font-size:11.5px}
+    h1{font-size:19px}
+    .group{padding:9px 12px;font-size:15px}
+    .tab{padding:6px 11px;font-size:13px}
     .tab small{display:none}
   }
 </style>
@@ -114,7 +114,7 @@
   <button class="tab ext" data-group="asset" data-target="t5" role="tab">地产高频数据<small>外链</small></button>
   <button class="tab" data-group="strategy" data-target="t6" role="tab">周期股四象限投资框架<small>2026-11-21</small></button>
   <button class="tab" data-group="periodic" data-target="t7" role="tab">南方跨境ETF日报<small>2026-11-30</small></button>
-  <button class="tab" data-group="periodic" data-target="t8" role="tab">美股ETF周度复盘<small>2026-11-22</small></button>
+  <button class="tab" data-group="periodic" data-target="t8" role="tab">美股ETF周度复盘<small>2026-11-29</small></button>
   <button class="tab" data-group="periodic" data-target="t9" role="tab">美国策略周报<small>2026-11-15</small></button>
   <button class="tab ext" data-group="periodic" data-target="t10" role="tab">境外固收定期报告<small>外链</small></button>
 </div>
