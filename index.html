@@ -141,35 +141,44 @@
     if(!n) return '';
     return n < 1048576 ? Math.round(n/1024) + ' KB' : (n/1048576).toFixed(1) + ' MB';
   }
-  var pending = Array.prototype.slice.call(document.querySelectorAll('iframe[data-src]'))
-    .map(function(f){ return f.dataset.src; })
-    .filter(function(s){ return s.indexOf('boards/') >= 0 && s.indexOf('://') === -1; })
-    .sort(function(a,b){ return (sizes[a]||0) - (sizes[b]||0); });
-  var busy = false, controller = null, pausedUntil = 0;
-  function dropFromQueue(src){
-    var i = pending.indexOf(src);
-    if(i >= 0) pending.splice(i, 1);
+  var HOVER_LIMIT = 1048576;
+  var seen = {}, hoverTimer = null, hoverCtrl = null;
+  function abortHover(){
+    if(hoverTimer){ clearTimeout(hoverTimer); hoverTimer = null; }
+    if(hoverCtrl){ try{ hoverCtrl.abort(); }catch(e){} hoverCtrl = null; }
   }
-  function pump(){
-    if(busy || !pending.length || Date.now() < pausedUntil) return;
-    var src = pending.shift();
-    busy = true;
-    controller = window.AbortController ? new AbortController() : null;
-    var opts = {credentials:'omit'};
-    if(controller) opts.signal = controller.signal;
-    fetch(src, opts).catch(function(){}).then(function(){
-      busy = false;
-      controller = null;
-      setTimeout(pump, 150);
-    });
+  function dropFromQueue(src){ if(src) seen[src] = true; }
+  function yieldToUser(){ abortHover(); }
+  function schedulePrefetch(src){
+    if(!window.fetch || !src || seen[src] || src.indexOf('://') >= 0) return;
+    var sz = sizes[src] || 0;
+    if(!sz || sz > HOVER_LIMIT) return;   // 大文件只在用户真正点击时按需下载
+    abortHover();
+    hoverTimer = setTimeout(function(){
+      hoverTimer = null;
+      seen[src] = true;
+      hoverCtrl = window.AbortController ? new AbortController() : null;
+      var opts = {credentials:'omit'};
+      if(hoverCtrl) opts.signal = hoverCtrl.signal;
+      fetch(src, opts).catch(function(){}).then(function(){ hoverCtrl = null; });
+    }, 200);
   }
-  // 用户点击时让出带宽：中止当前预取并暂停 20 秒，避免与正在看的看板抢带宽
-  function yieldToUser(){
-    if(controller){ try{ controller.abort(); }catch(e){} controller = null; }
-    pausedUntil = Date.now() + 20000;
-    setTimeout(pump, 20000);
+  function tabOf(node){
+    while(node && node !== document){
+      if(node.classList && node.classList.contains('tab')) return node;
+      node = node.parentNode;
+    }
+    return null;
   }
-  if(window.fetch && window.setTimeout) setTimeout(pump, 2500);
+  function hoverTab(e){
+    var t = tabOf(e.target);
+    if(!t) return;
+    var pane = document.getElementById(t.dataset.target);
+    var f = pane && pane.querySelector('iframe[data-src]');
+    if(f) schedulePrefetch(f.dataset.src);
+  }
+  document.addEventListener('mouseover', hoverTab);
+  document.addEventListener('focusin', hoverTab);
 
   var groups = Array.prototype.slice.call(document.querySelectorAll('.group'));
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
@@ -186,17 +195,40 @@
       var sz = sizes[src] || 0;
       if(loader){
         loader.textContent = sz
-          ? '正在加载看板（' + humanSize(sz) + '）… 大文件在跨境链路下可能需要 1 分钟以上'
+          ? '正在加载看板（' + humanSize(sz) + '）… 内容出现即可浏览，图表可能稍后补全'
           : '正在加载外部看板…';
         setTimeout(function(){
           if(!pane.classList.contains('loaded'))
             loader.textContent = '仍在加载，请稍候…（可先浏览其他看板）';
         }, 12000);
       }
-      // 外链看板常因第三方长连接不触发 onload，8 秒后强制撤掉遮罩
-      if(!sz) setTimeout(function(){ pane.classList.add('loaded'); }, 8000);
+      var done = false;
+      function ready(){
+        if(done) return;
+        done = true;
+        pane.classList.add('loaded');
+      }
+      f.onload = ready;
+      // 只有同源 iframe 才能读 contentDocument；外链与资料库镜像版走定时兜底
+      var local = src.indexOf('://') < 0 || src.indexOf(location.origin) === 0;
+      if(!local || !sz){
+        setTimeout(ready, 8000);
+      }else{
+        // HTML 一解析出内容就撤遮罩，不必等 ECharts / 图片等子资源全部加载完
+        var ticks = 0;
+        var poll = setInterval(function(){
+          ticks++;
+          if(done){ clearInterval(poll); return; }
+          try{
+            var d = f.contentDocument;
+            if(d && d.body && d.body.innerHTML.length > 500){
+              ready(); clearInterval(poll); return;
+            }
+          }catch(e){}
+          if(ticks > 120){ ready(); clearInterval(poll); }
+        }, 500);
+      }
       f.src = src;
-      f.onload = function(){ pane.classList.add('loaded'); };
     }
   }
   function activateTab(id, hash){
