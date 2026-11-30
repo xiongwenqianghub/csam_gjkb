@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>境外固收每日点评 - 2026-11-27</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --eo-red: #E3120B;
+    --eo-dark: #121212;
+    --eo-gray: #6B6B6B;
+    --eo-light: #F4F0E8;
+    --eo-rule: #D9D9D9;
+    --eo-blue: #005A9C;
+    --eo-yellow: #F4C430;
+    --eo-green: #1E7A1E;
+  }
+  html { background:#fff; }
+  body {
+    font-family: "Source Serif Pro", Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+    background:#fff; color:var(--eo-dark);
+    max-width: 940px; margin:0 auto;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ── 红报头 ── */
+  .header {
+    background: var(--eo-red);
+    color:#fff;
+    padding: 22px 40px 16px;
+    border-bottom: 3px solid #fff;
+    position: relative;
+  }
+  .header::after {
+    content:""; display:block;
+    position:absolute; left:0; right:0; bottom:-6px;
+    height:1px; background: var(--eo-red);
+  }
+  .header h1 {
+    font-family: "Playfair Display", "Source Serif Pro", Georgia, serif;
+    font-size: 30px; letter-spacing: 0.5px;
+    font-weight: 700; line-height:1.2;
+  }
+  .header .sub {
+    margin-top: 7px;
+    font-size: 12.5px;
+    font-family: "Inter", "Helvetica Neue", "PingFang SC", sans-serif;
+    color: rgba(255,255,255,0.88);
+    letter-spacing: 0.3px;
+  }
+
+  /* ── 正文 ── */
+  .wrap { padding: 26px 40px 36px; }
+
+  /* 摘要框：蓝结论色调 */
+  .summary {
+    background: #F0F5FA;
+    border-left: 4px solid var(--eo-blue);
+    padding: 16px 20px;
+    font-size: 14.5px; line-height: 1.95;
+    margin-bottom: 28px;
+    font-family: "Source Serif Pro", Georgia, "Songti SC", serif;
+  }
+  .summary b { color: var(--eo-blue); font-weight:700; }
+
+  /* 章节标题：红线下划衬线 */
+  h2.sec {
+    font-family: "Playfair Display", "Source Serif Pro", Georgia, serif;
+    font-size: 20px;
+    color: var(--eo-dark);
+    border-bottom: 2px solid var(--eo-red);
+    padding-bottom: 7px;
+    margin: 30px 0 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  h2.sec::before {
+    content: "▎";
+    color: var(--eo-red);
+    margin-right: 6px;
+  }
+
+  /* ── 表格：经济学人干净网格 ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 8px;
+    font-family: "Inter", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  th {
+    background: var(--eo-dark);
+    color: #fff;
+    padding: 9px 8px;
+    font-weight: 600;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--eo-red);
+  }
+  td {
+    padding: 8px 8px;
+    text-align: center;
+    border-bottom: 1px solid var(--eo-rule);
+    color: var(--eo-dark);
+  }
+  tr:nth-child(even) td { background: #FAFAF7; }
+  tr:hover td { background: #FFF8E8; }
+
+  /* 涨跌色（中国惯例：红涨绿跌） */
+  .up { color: var(--eo-red); font-weight: 700; }
+  .dn { color: var(--eo-green); font-weight: 700; }
+  .flat { color: var(--eo-gray); }
+
+  /* 备注：浅灰斜体 */
+  .note {
+    font-size: 11.5px;
+    color: var(--eo-gray);
+    line-height: 1.75;
+    margin: 5px 0 12px;
+    font-style: italic;
+    font-family: "Source Serif Pro", Georgia, serif;
+    border-left: 2px solid var(--eo-rule);
+    padding-left: 10px;
+  }
+
+  /* 分组行 */
+  .cgroup {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--eo-red);
+    background: var(--eo-light) !important;
+    text-align: left;
+    padding-left: 12px;
+    font-family: "Inter", "PingFang SC", sans-serif;
+    letter-spacing: 0.5px;
+  }
+  tr.cg td { background: var(--eo-light); }
+
+  /* 点评框：衬线正文 + 左红线 */
+  .comment {
+    background: #FFFCF5;
+    border-left: 3px solid var(--eo-red);
+    padding: 14px 18px;
+    font-size: 13.5px;
+    line-height: 1.95;
+    margin: 10px 0 18px;
+    font-family: "Source Serif Pro", Georgia, "Songti SC", serif;
+    color: var(--eo-dark);
+  }
+  .comment b { color: var(--eo-red); }
+
+  /* 语义高亮：黄=机会 红=风险 蓝=结论 */
+  .hl-y { background: #FFF8E8; padding: 1px 4px; border-radius: 2px; }
+  .hl-r { color: var(--eo-red); font-weight: 700; }
+  .hl-b { color: var(--eo-blue); font-weight: 700; }
+
+  /* 页脚 */
+  .footer {
+    background: var(--eo-dark);
+    color: rgba(255,255,255,0.7);
+    font-size: 11px;
+    padding: 16px 40px;
+    line-height: 1.85;
+    font-family: "Inter", "PingFang SC", sans-serif;
+    border-top: 3px solid var(--eo-red);
+  }
+  td.lft { text-align: left; }
+
+  /* 响应式 */
+  @media (max-width: 640px) {
+    body { max-width: 100%; }
+    .header, .wrap, .footer { padding-left: 18px; padding-right: 18px; }
+    .header h1 { font-size: 24px; }
+    h2.sec { font-size: 17px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 4px; }
+  }
+
+  /* 本期按跟踪表要求：文字先行、首行与表格缩进两格。 */
+  .comment { text-indent: 2em; }
+  .comment p + p { margin-top: 8px; }
+  .data-table { width: calc(100% - 2em); margin-left: 2em; }
+  .data-table td.lft { line-height: 1.75; }
+</style>
+</head>
+<body class="loaded">
+<div class="header">
+<h1><!--pnid:UjR71sx0n8I8Xsaj5rygss-->境外固收每日点评</h1>
+<div class="sub"><!--pnid:FzXcSvx1SnOxrrd3MpV7M6-->2026/11/27（美东周五） &nbsp;|&nbsp; 数据截至美东11/27收盘 &nbsp;|&nbsp; 数据来源：日度变化跟踪表（Bloomberg口径） &nbsp;|&nbsp; 变动单位：bp（除注明外） &nbsp;|&nbsp; <span style="white-space:nowrap"><!--pnid:hem9egDkvU10ggzAuQrEGv-->本周基期：11/20（上周五）</span></div>
+</div>
+<div class="wrap">
+<div class="summary"><b><!--pnid:VyfuDDUTtuy4qIBMlIwcis-->感恩节后复市，美债整体走熊、中段领涨。</b><!--pnid:0GOVdtlBvoc0LD1y9pkq8N-->7Y、10Y均升8bp至4.82%、4.93%，2Y升6bp至4.70%；本周2Y累计升6bp、10Y降1bp，曲线周度熊平。10月商品贸易逆差扩至1495亿美元，进口与库存均超预期。美元指数升至104.01；亚洲投资级利差收窄0.7bp，收益率升5bp。</div>
+<h2 class="sec"><!--pnid:s2lBtH4pbBK2oEj6lZYeaf-->利率</h2>
+<div class="comment"><b><!--pnid:s6rrPmigpgX7LjFBsHYodE-->美债整体走熊、中段领涨</b><!--pnid:xz18p62bct0MwDQ7SiJ0Dc-->，7Y升8bp居首，2Y升6bp，2Y–10Y走陡1bp至23bp；本周2Y累计升6bp、10Y降1bp，2Y–10Y周度收窄7bp，呈熊平。非美各期限日变动均不足5bp。</div>
+<table class="data-table" id="ust-yields"><thead><tr><th scope="col"><!--pnid:dfy9TOlLkzA1b6TqVLZtKZ-->期限</th><th scope="col"><!--pnid:MGA9rSSeTrTSDzvlm0UN7V-->最新值(%)</th><th scope="col"><!--pnid:hSbNhHa6ZURqfxuLjH3ugj-->日涨跌(bp)</th><th scope="col"><!--pnid:YUAzvJWjEuuJ8YQJi2hhIK-->本周涨跌(bp)</th></tr></thead><tbody>
+<tr><td><!--pnid:Muzcv4HoPf5jIkLTqFlwJc-->2Y</td><td><!--pnid:MOATYjn1WT73e5ZF3GX5UP-->4.70</td><td class="up"><!--pnid:qHXEmpEcJZe46DsHZPSxJo-->+6</td><td class="up"><!--pnid:Jn4PD90w0aJIqtq0uWUhtP-->+6</td></tr>
+<tr><td><!--pnid:r614zBL51YBIHZS7OvASSy-->5Y</td><td><!--pnid:gz62klcwZhE15gV62u4wbo-->4.74</td><td class="up"><!--pnid:8tG7YcgiNPrnRzCIsA8FZt-->+7</td><td class="flat"><!--pnid:WJjIb9QyT9kzGsoW5U5FTl-->0</td></tr>
+<tr><td><!--pnid:wmEGNj5jf8CwdiOkpVELy9-->7Y</td><td><!--pnid:Kliqkut5uOXphCNHwchINr-->4.82</td><td class="up"><!--pnid:4IuAdPWd2bGzJVUkHjyBjc-->+8</td><td class="flat"><!--pnid:7XEKrY133eJVk05ApF5G2H-->0</td></tr>
+<tr><td><!--pnid:QQn0BiAVzWDVbwpDUfansz-->10Y</td><td><!--pnid:WO2SDSzu5ukGetDGZbEGMO-->4.93</td><td class="up"><!--pnid:Xjp49AzyqW3GA1Lfq9dh9g-->+8</td><td class="dn"><!--pnid:xQpMR3THDPjn2bFHis9AqL-->-1</td></tr>
+<tr><td><!--pnid:Q4s9J1cTWMbLXiGvaLJzLy-->20Y</td><td><!--pnid:kHIfox88GPp33lRQcDonxI-->5.36</td><td class="up"><!--pnid:zzI3N6bLRANS1R9XVgCK3O-->+7</td><td class="dn"><!--pnid:C4wCRIyo0rJBzA9faW637m-->-1</td></tr>
+<tr><td><!--pnid:YwO0jntxR4glyg2edHU9RD-->30Y</td><td><!--pnid:msIlQ9ZBrermL2CyssJ0HA-->5.32</td><td class="up"><!--pnid:SUtUTJlIsRH9vgHycewdqA-->+7</td><td class="dn"><!--pnid:7WfXQEzraWLR20PLRnsEYc-->-1</td></tr>
+</tbody></table>
+<table class="data-table" id="ust-spreads"><thead><tr><th scope="col"><!--pnid:WU8SUtnlNDLsHyeCl5ZTxA-->比较期限</th><th scope="col"><!--pnid:QyG5Cqp3k1THOR0rOkzosT-->最新值(bp)</th><th scope="col"><!--pnid:G6Dq2XXjxa3LFkoSoBCrZk-->隔夜变动(bp)</th><th scope="col"><!--pnid:TBmixf0JWRTFEDSki9mHJX-->本周变动(bp)</th></tr></thead><tbody>
+<tr><td><!--pnid:xTRJ1uZhDNNehKsEOCCWaV-->2Y–10Y</td><td><!--pnid:cPZpZflc6Uc6icG7mWWHY8-->23</td><td class="up"><!--pnid:WMNhdAfACF1jGKAeHv1Mkb-->+1</td><td class="dn"><!--pnid:MpMOpnvy448MDx3OiqvmEp-->-7</td></tr>
+<tr><td><!--pnid:niJrfIOprZFbCfyu84HUJx-->5Y–10Y</td><td><!--pnid:HEW8sMluiEM9RbLiCPZw2g-->19</td><td class="flat"><!--pnid:vCMzSc3wOf5NAHTjSDNK6p-->0</td><td class="dn"><!--pnid:gUgo8u1L6kr26hhXd39S88-->-2</td></tr>
+<tr><td><!--pnid:zl93QNYpUYIUVOsAdKBfY5-->2Y–30Y</td><td><!--pnid:HWSjUJis9wpcU8w8OWYLeU-->62</td><td class="up"><!--pnid:OGO8Q5XC2lqp403iZwAMGu-->+1</td><td class="dn"><!--pnid:Cfo5xDvB0mdcARce0TVHEe-->-7</td></tr>
+<tr><td><!--pnid:uDZovqunigxpPy6cZp2Zpv-->5Y–30Y</td><td><!--pnid:LbuNPMJIw4RdEkRZQtAcGs-->58</td><td class="flat"><!--pnid:0yi3iXzTFsZNfXrJuM9w52-->0</td><td class="dn"><!--pnid:GS8D6nR2qO10HZm7qy1uHi-->-1</td></tr>
+</tbody></table>
+<div class="note"><!--pnid:l7MZRxGbyNz4JtbQQieV3U-->利差以长端减短端、由未舍入收益率计算后取整。11/26美国感恩节休市，美债11/26值基本沿用11/25收盘（仅7Y差0.05bp），日变动实际反映11/25收盘以来的变化：2Y、5Y、7Y、10Y、20Y、30Y原值分别升6.21、7.27、8.13、7.55、7.27、7.34bp。本周看，5Y、7Y较上周五基本收平，长端小幅回落，短端独升。附件券商点评sheet为空，当日行情无源文归因。</div>
+<div class="note"><!--pnid:kc4xRRr2ARkN7OCi9XPATf-->非美：各期限日变动（对比11/26）均不足5bp；英国7Y、10Y均升4.0bp至5.02%、5.19%，德国30Y升3.4bp至3.67%，日本2Y升2.8bp至1.77%，中国2Y降1.2bp至1.21%。本周看，日本5Y、7Y、10Y累计降12.0、15.8、15.9bp，英国10Y、30Y降5.1、5.7bp，中国30Y升6.0bp。</div>
+<h2 class="sec"><!--pnid:7yD1ZdqntCbRHsx9NIHFWI-->汇率</h2>
+<div class="comment"><!--pnid:yBSckCoAcMAYrqrRj6lPGr-->美元指数升0.24至104.01，本周升0.21；人民币指数本周无新值。CNH升46点至6.655、较中间价偏强0.78%，引导不显著；3月掉期点降8点，贴水加深、隐含升值预期增强，但本周仍收窄11点。</div>
+<table class="data-table" id="fx-table"><thead><tr><th scope="col"><!--pnid:e4sWiYJT4VgSevP2FlmzJx-->指标</th><th scope="col"><!--pnid:uitcRdoiC6WGwzbxPcO0Lf-->最新值</th><th scope="col"><!--pnid:95M9uQqhJir49hqyEzwMsQ-->日变动</th><th scope="col"><!--pnid:6IHG5EhXGKzblNkddC5Qb0-->本周变动</th></tr></thead><tbody>
+<tr><td><!--pnid:HbJBROyWcOm5CV6UlaVnV2-->美元指数</td><td><!--pnid:bkBVG1gKJoLjqyPEEbzUNA-->104.01</td><td class="up"><!--pnid:m001sT2zfqxw0v4UyJ8Hyd-->+0.24</td><td class="up"><!--pnid:jiUzAx4A9loF43tW5Q5QXo-->+0.21</td></tr>
+<tr><td><!--pnid:fxZvEI15tddmSZ0VpzlseP-->人民币指数（11/20）</td><td><!--pnid:OeofhauQQXSpUiEvGrIeND-->101.64</td><td class="flat"><!--pnid:mjt91cwJSMMNbT8Vx0z3qZ-->—</td><td class="flat"><!--pnid:0TgvapaITgYLA5CunZ3ka2-->—</td></tr>
+<tr><td><!--pnid:z6ZdYn0asRjYrYbdffTbqT-->USDCNH 即期汇率</td><td><!--pnid:6XN1Ydps8RA8jdU2svupM8-->6.655</td><td class="dn"><!--pnid:xOG1gPRdoBH330jL7bt98e-->-0.005</td><td class="dn"><!--pnid:mNXwUgcWtuNj9GLkuPqA1L-->-0.019</td></tr>
+<tr><td><!--pnid:eKtsRbaiYfpkvgLOUUCJps-->CNH 3月掉期点</td><td><!--pnid:IES4ciD9L3F3vbjKPioWzv-->-478</td><td class="dn"><!--pnid:FWEhoDtEOxKwfg5g9Pch0O-->-8</td><td class="up"><!--pnid:oMcuDnfIOnzQ1TWpe6mcgB-->+11</td></tr>
+<tr><td><!--pnid:m2y7dnrW1CiqYc5kWiApxg-->美元对人民币中间价</td><td><!--pnid:dnFVuPI4wQoTIdRhltKINY-->6.708</td><td class="dn"><!--pnid:bxzHPnU73gAkyjgK9FtA33-->-0.002</td><td class="dn"><!--pnid:9iiL5AWwUchwrdFI0Cpreh-->-0.006</td></tr>
+</tbody></table>
+<div class="note"><!--pnid:nB59xMMlLDLc5QH2Z8YBwF-->偏离按原值（6.6553−6.7075）÷6.7075计算，为-0.78%，未达±1%阈值。即期日降0.0046（人民币升46点）、周降0.0192（升192点）；中间价日降0.0021（调升21点）、周降0.0056（调升56点），于北京时间11/27上午发布，早于当日美盘，不作为对美债走熊的回应。掉期点11/26由-483.54收窄至-470.00，11/27回落至-477.85，日降7.85点、周升11.44点；远期价格同时反映利差与资金供需。人民币指数仍仅有11/20的101.64，本周无新值，周变动留空，不视为零变动。</div>
+<h2 class="sec"><!--pnid:rUoIGjN5d2yiyqT7VrPNlo-->信用</h2>
+<div class="comment"><b><!--pnid:Wkj4hul946O3pQKtDkpD9g-->亚洲投资级利差小幅压缩、收益率抬升</b><!--pnid:5dmqo8cVbHMwqvyMqFgk18-->：利差降0.7bp至79.2bp，收益率升4.9bp至5.64%，价格跌0.19%。收益率上行来自基准利率走高，利差并未走阔。</div>
+<div class="note"><!--pnid:nMHnnHHyO2pTdXYwPgjTDW-->11/26美国休市，三只指数11/26值均沿用11/25，日变动即较11/25。本周亚洲投资级利差累计走阔2.7bp、收益率升6.5bp、价格跌0.13%。按附件Prompt，本板块仅点评亚洲投资级、不列表；参考：亚洲高收益利差日升7.6bp至514.3bp、本周累计走阔45.1bp，美国投资级利差日降1.8bp至94.0bp。</div>
+<h2 class="sec"><!--pnid:ph3gTrStqvaJVgpLtuOEnm-->宏观</h2>
+<div class="comment" id="macro-comment"><p><b><!--pnid:9WgWVLrvxEkF4ar6X3LIc3-->商品贸易差额（预估）</b><!--pnid:DVNte3XiPQPAKK0TQn9bl5-->：-1495亿美元（S:-1360亿，P:-1349亿）；逆差超预期扩大，拖累四季度净出口，利多美债。</p>
+<p><b><!--pnid:WBQdu8zfxAJ2X6d0gqC97H-->商品出口环比</b><!--pnid:h954AiyWAkYp1KzPWxKSJ9-->：3.2%（S:1.1%，P:2.6%）；出口超预期增长，利空美债。</p>
+<p><b><!--pnid:DAQ4rCOE2qttPqKck9O7KE-->商品进口环比</b><!--pnid:iUNQ2dX9yXliUd5QlUs3YY-->：6.1%（S:2.0%，P:2.4%）；进口激增，国内需求偏强，利空美债。</p>
+<p><b><!--pnid:BawyURgMSiFRySz4vRnOVQ-->批发库存环比（初值）</b><!--pnid:Ljd1W13pEGNjlxctFYSrw1-->：0.9%（S:0.5%，P:0.7%）；补库超预期，支撑GDP，利空美债。</p>
+<p><b><!--pnid:txm5txOPmoE5y6jm7Bh41A-->零售库存环比</b><!--pnid:0O6bdDPiaMAII52hEiaxIk-->：0.8%（S:0.3%，P:0.3%）；库存积累超预期，支撑GDP，利空美债。</p></div>
+<div class="note"><!--pnid:o1yzh8YUb2nrYQu6UwIkwD-->以上均为美国10月数据，于北京时间11/27 21:30（美东8:30）发布，早于当日美债交易。S为调查值，P为原披露前值。前值修正：贸易差额-1351亿美元、出口2.5%、批发库存0.8%、零售库存0.7%；进口前值无修正。</div>
+<h2 class="sec"><!--pnid:JJFBqFVhq2NmWlef07HdPP-->拍卖</h2>
+<div class="comment"><!--pnid:65N1T5QqVn8keZ6VzReeEW-->7Y拍卖440亿美元，中标4.708%，倍数2.43略低于前次2.46；交易商获配仅8.6%，终端承接强，表现稳健。17周国库券750亿美元，中标4.25%，倍数3.01，获配结构平稳，表现一般。</div>
+<div class="note"><!--pnid:NhbXwKm6meLf8p1HiRu0Cq-->附件拍卖sheet均为11/25（美东）结果，晚间公布、标记为北京时间11/26，未含11/27拍卖，不用于当日归因。7Y：中标4.708%（前次4.894%），倍数2.43（前2.46），直接/间接/交易商获配33.2%/58.2%/8.6%（前次直接32.8%、间接57.8%）；上期美银与Jefferies复盘记录尾差约0.9–1bp，官方字段与其非交易商获配91.4%一致。17周：中标4.250%（前4.230%），倍数3.01（前3.05），直接/间接/交易商获配6.9%/57.2%/35.9%。交易商比例均由100%减直接与间接获配计算；中标利率不当作发行价格。</div>
+</div>
+<div class="footer"><!--pnid:YK2ltzuiXTi6YeqL0sqW1j-->
+境外固收每日点评 · 2026-11-27 · 数据截至美东11/27（周五）收盘<br><!--pnid:VgfeJ1KhgJIZDTLAO4TR2k-->
+数据源：日度变化跟踪表 20261128.xlsx；Bloomberg字段：PX_LAST / INDEX_OAS_TSY_BP / INDEX_YIELD_TO_WORST<br><!--pnid:b19oKi0N2X8r1pVefI1UsA-->
+利率、汇率、信用采用正式sheet的11/27数据；日变动对比11/26（美国感恩节休市，美债与信用指数沿用11/25收盘），本周变动对比11/20；汇率日期序号46351–46353已核为11/25–11/27；Updt末行即11/27，无不完整行<br><!--pnid:kVQJDaGPGKTltAgcNb3wCi-->
+联储sheet、券商点评sheet均为空，省略两个板块；拍卖sheet为11/25结果，仅列已披露字段<br><!--pnid:WAELGfaZTGVlhe4J2im8DV-->
+按附件Prompt：摘要≤150字；利率bp取整、收益率2位小数；汇率3位、指数2位、掉期点整数；信用仅作亚洲投资级文字点评<br><!--pnid:Gqr7MNJqVhtYv4KWGaQvG9-->
+涨跌色：红=数值上行，绿=数值下行；1bp=0.01个百分点；1个汇率点=0.0001<br><!--pnid:HdCXjCwOXwP6Nfd7P30J3t-->
+个人研究档案库 · 基于公开信息 · 不构成投资建议
+</div>
+</body>
+</html>

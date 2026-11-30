@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+
+<meta charset="UTF-8">
+<title>美联储 FOMC 加息前后·官员立场全景 2026/09</title>
+<style>
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --red:#E3120B; --dark:#1A1A1A; --gray:#6B6B6B; --paper:#F7F4EC; --rule:#DCD7CB;
+    --hawk:#E3120B; --hawk2:#D9534F; --amber:#C8860B; --neu:#8A8A8A; --dove:#2E8B57; --op:#0A6DB8;
+  }
+  html,body{ background:#fff; }
+  body{ width:1680px; font-family:"Source Serif Pro",Georgia,"Songti SC","SimSun",serif; color:var(--dark); }
+
+  .header{ background:var(--red); color:#fff; padding:22px 44px 18px; }
+  .header h1{ font-family:"Playfair Display","Source Serif Pro",Georgia,serif; font-size:38px; font-weight:700; letter-spacing:.5px; }
+  .header .sub{ margin-top:8px; font-size:14px; font-family:"Inter","PingFang SC",sans-serif; color:rgba(255,255,255,.9); }
+
+  .lead{ background:#FBEDEC; border-bottom:1px solid #F0CFCD; padding:14px 44px; font-size:15.5px; line-height:1.7;
+    font-family:"Source Serif Pro",Georgia,"Songti SC",serif; }
+  .lead b{ color:var(--red); }
+
+  .stage{ display:flex; align-items:stretch; padding:24px 40px 8px; background:var(--paper); gap:0; }
+  .col{ flex:1; min-width:0; }
+  .col .ch{ font-family:"Inter","PingFang SC",sans-serif; font-weight:800; font-size:15px; letter-spacing:1px; color:#fff;
+    padding:8px 16px; border-radius:6px 6px 0 0; display:flex; justify-content:space-between; align-items:baseline; }
+  .col.pre .ch{ background:#4A5568; } .col.post .ch{ background:#7A1512; }
+  .col .ch .dr{ font-weight:500; font-size:12px; opacity:.85; }
+  .col .body{ background:#fff; border:1px solid var(--rule); border-top:none; border-radius:0 0 8px 8px; padding:12px 12px 10px; }
+
+  /* 中央枢纽 */
+  .pivot{ width:230px; flex:0 0 230px; margin:34px 20px 12px; background:linear-gradient(160deg,#E3120B,#A50D08);
+    border-radius:12px; color:#fff; padding:22px 18px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; box-shadow:0 6px 18px rgba(227,18,11,.25); position:relative; }
+  .pivot .dt{ font-family:"Inter",sans-serif; font-size:13px; letter-spacing:2px; opacity:.9; }
+  .pivot .big{ font-family:"Playfair Display",serif; font-size:52px; font-weight:800; line-height:1; margin:8px 0 2px; }
+  .pivot .lab{ font-family:"Inter","PingFang SC",sans-serif; font-size:15px; font-weight:700; letter-spacing:.5px; }
+  .pivot .rng{ font-family:"Inter",sans-serif; font-size:22px; font-weight:800; margin-top:10px; padding:5px 12px; background:rgba(255,255,255,.16); border-radius:6px; }
+  .pivot .vote{ font-family:"Inter","PingFang SC",sans-serif; font-size:12.5px; margin-top:12px; line-height:1.6; opacity:.95; }
+  .pivot .arrow{ position:absolute; bottom:-14px; font-size:26px; color:var(--red); }
+  .pivot .note{ font-family:"Inter","PingFang SC",sans-serif; font-size:10.5px; opacity:.8; margin-top:14px; line-height:1.5; }
+
+  /* 卡片 */
+  .card{ display:flex; gap:11px; padding:9px 8px; border-bottom:1px dashed #ECE7DB; position:relative; }
+  .card:last-child{ border-bottom:none; }
+  .av{ width:66px; height:66px; flex:0 0 66px; border-radius:50%; overflow:hidden; border:3px solid var(--neu); background:#eee; }
+  .av img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .card.hawk .av{ border-color:var(--hawk); } .card.hawk2 .av{ border-color:var(--hawk2); }
+  .card.amber .av{ border-color:var(--amber); } .card.neu .av{ border-color:var(--neu); }
+  .card.dove .av{ border-color:var(--dove); } .card.op .av{ border-color:var(--op); }
+  .ci{ flex:1; min-width:0; }
+  .nmline{ display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+  .nm{ font-family:"Inter","PingFang SC",sans-serif; font-weight:800; font-size:14.5px; }
+  .cn{ color:var(--gray); font-weight:600; font-size:12.5px; }
+  .vb{ font-family:"Inter","PingFang SC",sans-serif; font-size:9.5px; font-weight:700; padding:1px 7px; border-radius:9px; }
+  .vb.v{ background:var(--red); color:#fff; } .vb.nv{ background:#fff; color:var(--gray); border:1px solid var(--rule); }
+  .lean{ font-family:"Inter","PingFang SC",sans-serif; font-size:9.5px; font-weight:800; padding:1px 7px; border-radius:3px; color:#fff; }
+  .lean.hawk{ background:var(--hawk); } .lean.hawk2{ background:var(--hawk2); } .lean.amber{ background:var(--amber); }
+  .lean.neu{ background:var(--neu); } .lean.dove{ background:var(--dove); } .lean.op{ background:var(--op); }
+  .role{ font-family:"Inter","PingFang SC",sans-serif; font-size:11px; color:var(--gray); margin:2px 0 3px; }
+  .role .dt{ color:var(--red); font-weight:700; }
+  .q{ font-size:12.5px; line-height:1.55; font-family:"Source Serif Pro",Georgia,"Songti SC",serif; }
+  .drift{ display:inline-block; font-family:"Inter","PingFang SC",sans-serif; font-size:10px; font-weight:800; color:#fff;
+    background:var(--red); padding:1px 7px; border-radius:3px; margin-top:4px; }
+  .drift.d2{ background:var(--amber); }
+
+  .opstrip{ background:#EEF3F8; border:1px solid #CFE0EE; margin:6px 40px 0; border-radius:8px; padding:11px 18px;
+    font-family:"Source Serif Pro",Georgia,"Songti SC",serif; font-size:12.5px; line-height:1.7; }
+  .opstrip b{ color:var(--op); } .opstrip .hd{ font-family:"Inter","PingFang SC",sans-serif; font-weight:800; color:var(--op); margin-right:8px; }
+
+  .legend{ display:flex; flex-wrap:wrap; gap:12px 22px; padding:14px 44px 4px; background:var(--paper);
+    font-family:"Inter","PingFang SC",sans-serif; font-size:12px; align-items:center; }
+  .legend .it{ display:flex; align-items:center; gap:6px; }
+  .sw{ width:13px; height:13px; border-radius:3px; display:inline-block; }
+  .sw.hawk{ background:var(--hawk); } .sw.hawk2{ background:var(--hawk2); } .sw.amber{ background:var(--amber); }
+  .sw.neu{ background:var(--neu); } .sw.dove{ background:var(--dove); } .sw.op{ background:var(--op); }
+
+  .footer{ background:var(--dark); color:rgba(255,255,255,.72); font-size:11.5px; padding:15px 44px; line-height:1.8;
+    font-family:"Inter","PingFang SC",sans-serif; border-top:3px solid var(--red); }
+  .footer b{ color:#fff; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1><!--pnid:uOeDLTMG9I7i4oFdf6kD7h-->美联储官员立场全景 · 9·16 加息前后</h1>
+  <div class="sub"><!--pnid:33dNEBF6ZOqJ34JewWLegg-->2026/08/25 – 09/23（美东） &nbsp;|&nbsp; 以 9/16 FOMC 议息为界 &nbsp;|&nbsp; 来源：美国利率跟踪-V2《联储讲话》+ Bloomberg《Fed Watch》 &nbsp;|&nbsp; 头像为 AI 半写实插画（非真实肖像） &nbsp;|&nbsp; 红=鹰 · 灰=中 · 绿=鸽 · 蓝=操作</div>
+</div>
+
+<div class="lead">
+  <b><!--pnid:oZoCiN2hEqNdQMQl6viYWI-->一条主线：会前分歧 → 会上 12–0 全票 → 会后集体转鹰、票委亲自加码。</b><!--pnid:eN3msXBSO9hyyZT9zpFPK4-->沃什在杰克逊霍尔"为加息开门"、Hammack/Schmid 附和放鹰；而 Goolsbee、Waller、Collins 会前仍偏中偏鸽、为加息设条件。9/16 无一人异议的加息落地后，原本偏中偏鸽的官员密集转向<b><!--pnid:TnMn832zFG6tAumb2YTvb7-->"更高更久"</b><!--pnid:2Rwrr4Nsqc7VWsPQU2rbI8-->；<b><!--pnid:GDcXRJijnzDx8pBIfA6DBd-->9/23 理事 Barr（票委）更直言"进一步加息很可能是必要的"</b><!--pnid:6iJ1jRQ4mgyoY0sM1eyWen-->——叠加爆表 PMI，市场对 10 月加息概率一举升破 75%（盘前 53%）。
+</div>
+
+<div class="stage">
+
+  <!--pnid:kCnD7D8yEoin0ICrMpJOFo--><!-- 会前 -->
+  <div class="col pre">
+    <div class="ch"><span><!--pnid:Fo6qOfhP7qyMmpNFsw7Qn9-->▎会前 · PRE-FOMC　为加息铺垫、立场分化</span><span class="dr"><!--pnid:VlwrAhj81uxBfkHQRooiia-->8/25 – 9/3（9/5 起进入静默期）</span></div>
+    <div class="body">
+      <div class="card hawk">
+        <div class="av"><img src="portraits/warsh.png"></div>
+        <div class="ci"><div class="nmline"><span class="nm"><!--pnid:jtjEsdQGdI6bowQCtUdutl-->Kevin Warsh</span><span class="cn"><!--pnid:RDkaRYq0tNjRMJ8qTcQLrb-->沃什</span><span class="vb v"><!--pnid:GAX1s9FWgFLJk2gV7xuYqs-->票委·主席</span><span class="lean hawk"><!--pnid:4Isz2YkWLl04CqHtYt3xgL-->鹰</span></div>
+        <div class="role"><span class="dt"><!--pnid:3Zfj8GHg5j4AHrALaM0NU2-->8/28</span><!--pnid:GtRMnthLSnQEfXGbqb87su--> 杰克逊霍尔 · 就任后首秀</div>
+        <div class="q"><!--pnid:ma0wzmtSnhFJeHYotLDXwV-->"必须确信底层通胀清晰、以足够速度回落，否则我们就有活要干"；称金融环境"难言紧缩"——为加息开门，CME 加息概率飙过 50%。</div></div>
+      </div>
+      <div class="card hawk">
+        <div class="av"><img src="portraits/hammack.png"></div>
+        <div class="ci"><div class="nmline"><span class="nm"><!--pnid:NgjhSdRCG93QYlbeIZF4LK-->Beth Hammack</span><span class="cn"><!--pnid:rlPKFFbhDq9XzuJYyzPPEM-->哈马克</span><span class="vb v"><!--pnid:GrO5T4pcopdW7500DCSumr-->票委·克利夫兰</span><span class="lean hawk"><!--pnid:zNN8idWhF4L68AVTKxQ29m-->鹰</span></div>
+        <div class="role"><span class="dt"><!--pnid:FuLNp34tXSf8OVwevFSzWu-->8/27</span><!--pnid:6D3NRRTsQesTNFWtlbjd4U--> CNBC 采访</div>
+        <div class="q"><!--pnid:3SCqSe95FiRzT0FPLN53wb-->"施加一定约束帮助通胀回落是合适的；停留越久、拉回越难"——当前利率并非限制性，"现在就是行动之时"。</div></div>
+      </div>
+      <div class="card hawk">
+        <div class="av"><img src="portraits/schmid.png"></div>
+        <div class="ci"><div class="nmline"><span class="nm"><!--pnid:OFsgSUhVJYVtVRFo8zKWKt-->Jeffrey Schmid</span><span class="cn"><!--pnid:9AuFMffnEQN2EzzvleniZc-->施密德</span><span class="vb nv"><!--pnid:V3lDcVLBVwrNyz7s1zIpZe-->非票·堪萨斯城</span><span class="lean hawk"><!--pnid:0HmIR5suFURmR8lWcM5UdT-->鹰</span></div>
+        <div class="role"><span class="dt"><!--pnid:lYf3LNo2f3NzaLVfm4N3y7-->8/27</span><!--pnid:7iUWLU81Tf9vbtWypVgewT--> Bloomberg TV</div>
+        <div class="q"><!--pnid:U1LjzEnaf4giQNyJ4XKfQq-->通胀仍高于 2%，利率并未约束经济，"对我而言短端可能还是宽松的，我们还有活要干"。</div></div>
+      </div>
+      <div class="card dove">
+        <div class="av"><img src="portraits/waller.png"></div>
+        <div class="ci"><div class="nmline"><span class="nm"><!--pnid:mKYXvXxLXfGoBt7qvHc2Hn-->Christopher Waller</span><span class="cn"><!--pnid:gQ5WoqwPOKZ2Oo1xt50V56-->沃勒</span><span class="vb v"><!--pnid:I4p6orKThPmU3LYehZ6tCX-->票委·理事</span><span class="lean dove"><!--pnid:VatHV6w6Hq4UCTklua9mSO-->中偏鸽</span></div>
+        <div class="role"><span class="dt"><!--pnid:aPsu1faDlemxbpuQ6ujdJx-->9/3</span><!--pnid:9tv3RYB80NNLIqeJZ2tmdt--> 路透访谈 · 静默期前最后表态</div>
+        <div class="q"><!--pnid:024ntSjAUW0dNSF5NCssSk-->给出决策函数："若朝 2% 继续取得进展，愿维持利率；但若通胀数据偏热，我会考虑加息。"判断政策仅"略微抑制"需求。</div></div>
+      </div>
+      <div class="card amber">
+        <div class="av"><img src="portraits/goolsbee.png"></div>
+        <div class="ci"><div class="nmline"><span class="nm"><!--pnid:4G2jBjA28UpR2TA9ME7zbR-->Austan Goolsbee</span><span class="cn"><!--pnid:o07h35JZEZK0iPFtpaqNUn-->古尔斯比</span><span class="vb nv"><!--pnid:k4EvLZmccMI0Nt1yB2i87p-->非票·芝加哥</span><span class="lean amber"><!--pnid:DGXvEDp9a6uxn7pA6nMAy6-->中偏鹰</span></div>
+        <div class="role"><span class="dt"><!--pnid:xyCKVuFSP1kvYhA3FqWLLe-->8/27→8/28</span><!--pnid:3aO6b6r9Eh1Bcr81OBoOCr--> 播客 / 杰克逊霍尔</div>
+        <div class="q"><!--pnid:q5XKhkhTUWWaPW855JysCJ-->从"近三个月通胀不糟"转口"所有目光都要盯住通胀是否只是暂时"、认同沃什诸多细节。<span class="drift d2"><!--pnid:DXnxuQUDh4pf8kwvFScdxk-->▲ 会前已边际转紧</span></div></div>
+      </div>
+      <div class="card neu">
+        <div class="av"><img src="portraits/collins.png"></div>
+        <div class="ci"><div class="nmline"><span class="nm"><!--pnid:EAJAAaw7iU7uVjkRyBAlkQ-->Susan Collins</span><span class="cn"><!--pnid:RKnzK9cTBYXnvOLkogNpoo-->柯林斯</span><span class="vb nv"><!--pnid:ATQ2syqZqNl8RR3bMy1fig-->非票·波士顿</span><span class="lean neu"><!--pnid:H2b87xWY80QuVaEzIJiv5u-->中</span></div>
+        <div class="role"><span class="dt"><!--pnid:kJo7t30Gs1ujWK8lImOQhU-->8/27</span><!--pnid:9lyhmPMsG1d373G0iFFln2--> Bloomberg 采访</div>
+        <div class="q"><!--pnid:2GfwuaMRjpVSBbtIdwHsmE-->"我仍认为利率处于温和限制性水平"；总体通胀或略高于预期，但拆分来看与预期大体一致——立场偏中。</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!--pnid:kFTIUOCVbtXF4V3Nee6nA8--><!-- 枢纽 -->
+  <div class="pivot">
+    <div class="dt"><!--pnid:B0JPraPcFfewBnLicFtcsk-->9 / 16 · FOMC</div>
+    <div class="big"><!--pnid:Q1asSWS7TwMFSdDw48XsO0-->+25<span style="font-size:22px"><!--pnid:sGXjkawPJug5QqhaDXOmgL-->bp</span></div>
+    <div class="lab"><!--pnid:Nf9MqTYRNl3MCfwFFyDhLI-->全票加息 · 无异议</div>
+    <div class="rng"><!--pnid:JGSoRIPtILYlMGCx1Jo7Wk-->3.75% – 4.00%</div>
+    <div class="vote"><!--pnid:9xUI2WDPpK59jRBRCbxzMD-->12 – 0 一致通过<br><!--pnid:kMeBkWeWql48gYow7FxhbX-->沃什就任主席后<br><!--pnid:OINty2HtI55sWUPJR4dBqY-->首次议息决议</div>
+    <div class="note"><!--pnid:M7PKWfVyYeR5x4GX9U8sEU-->会前 10Y 收益率 9/14 一度破 5.00%<br><!--pnid:zMDORzUI3cpMsm4yp8i728-->为 2023 年以来首次</div>
+    <div class="arrow"><!--pnid:c6yR0LUtE86GUXNjVrIBhX-->▼</div>
+  </div>
+
+  <!--pnid:zsshFyop9UVcvbfRwM7UGo--><!-- 会后 -->
+  <div class="col post">
+    <div class="ch"><span><!--pnid:SiYr0bBj4vvhPNJi8iByFd-->▎会后 · POST-FOMC　鸽/中派转鹰、票委亲自加码</span><span class="dr"><!--pnid:qdHcgNoigqGLk1ugBuW4H1-->9/18 – 9/23</span></div>
+    <div class="body">
+      <div class="card hawk2">
+        <div class="av"><img src="portraits/kashkari.png"></div>
+        <div class="ci"><div class="nmline"><span class="nm"><!--pnid:Dd479oldDcqxewKeQgC5h2-->Neel Kashkari</span><span class="cn"><!--pnid:ierQJb8HHrpWohFdw1OfJj-->卡什卡里</span><span class="vb v"><!--pnid:uXLhBBGTA7BWoE3ZVTdaLI-->票委·明尼阿波利斯</span><span class="lean hawk2"><!--pnid:laJQd4bh7C7UHCgNebsgQp-->偏鹰</span></div>
+        <div class="role"><span class="dt"><!--pnid:aj3gU1EK2NhEWAT32F0Eue-->9/20</span><!--pnid:eWEIHdc9deIIofsp9wylY1--> 福克斯访谈</div>
+        <div class="q"><!--pnid:x3ITdFMR76Vpt7YxmsRXDk-->"民众日常感受到的通胀远不止油价——已渗透到经济的方方面面"；盼冲突退场后增长接棒压低通胀。</div></div>
+      </div>
+      <div class="card hawk">
+        <div class="av"><img src="portraits/musalem.png"></div>
+        <div class="ci"><div class="nmline"><span class="nm"><!--pnid:ZP6bUb4ARoPXpQ4Avp5SmB-->Alberto Musalem</span><span class="cn"><!--pnid:xulfDkDvl6SuR7fznq9UTs-->穆萨莱姆</span><span class="vb nv"><!--pnid:za5HcTFNXPJq0wktKZtlKD-->非票·圣路易斯</span><span class="lean hawk"><!--pnid:SsV6v5LsXW9VuuXaOWtgD8-->鹰</span></div>
+        <div class="role"><span class="dt"><!--pnid:93mm3bkTqP55QocbZUXen2-->9/21</span><!--pnid:fd2Gedz1vLRzz1clkLREiD--> 路透专访</div>
+        <div class="q"><!--pnid:yqDuxPSMDC0E0a1NBIKvMw-->"若不进一步收紧，18 个月后通胀更可能显著高于 2% 目标，而非回到目标"——明确倾向再加息。</div></div>
+      </div>
+      <div class="card hawk">
+        <div class="av"><img src="portraits/goolsbee.png"></div>
+        <div class="ci"><div class="nmline"><span class="nm"><!--pnid:jsrvJLzVp7BHPYPhWYkUAF-->Austan Goolsbee</span><span class="cn"><!--pnid:ZfQMkIQAHjpVCWGnmUEvh3-->古尔斯比</span><span class="vb nv"><!--pnid:KqMayWjvdI2kOOFQiVoKmH-->非票·芝加哥</span><span class="lean hawk"><!--pnid:kD0uViWj3jID3o4ZaGA2F2-->鹰</span></div>
+        <div class="role"><span class="dt"><!--pnid:pfXxnEcXKdnCXLkeXCeuSG-->9/21</span><!--pnid:H8MtXaNgFtg8BYqc7NR4Wa--> 伦敦活动</div>
+        <div class="q"><!--pnid:hZs9EaYmkXqmh5zvi68ZbV-->供给冲击"更频繁、更猛、更持久"；一旦持久，"看穿"逻辑失效，回归 2% "不会无痛"。<span class="drift"><!--pnid:4UzvPluppcGAw7X5mFh55Y-->▲ 较会前中偏鸽转鹰</span></div></div>
+      </div>
+      <div class="card hawk">
+        <div class="av"><img src="portraits/barkin.png"></div>
+        <div class="ci"><div class="nmline"><span class="nm"><!--pnid:ZB6l4e02bGkeUpBsdSqV7R-->Tom Barkin</span><span class="cn"><!--pnid:TdBSjcvj5LF6Sr4ls0hzZ0-->巴尔金</span><span class="vb nv"><!--pnid:ngC5vItQXyrNa7JDwCRJds-->非票·里士满</span><span class="lean hawk"><!--pnid:Obdqev0fzNWxFcyZhEoAPl-->鹰</span></div>
+        <div class="role"><span class="dt"><!--pnid:ZOLHXdX3Qf5ok2pIglWMms-->9/22</span><!--pnid:EERHVaNVGYWNCIuHZKzymz--> 巴尔的摩活动</div>
+        <div class="q"><!--pnid:DcUDY0dwTx5Xs9H7ywjjSk-->警告通胀冲击消退需时，存在高通胀"根深蒂固"、推高未来通胀的风险；坦言价格压力"略高于舒适区间"。<span class="drift"><!--pnid:ZcQhJHM9XJf7KgFbgpqwF8-->▲ 较会前中性转鹰</span></div></div>
+      </div>
+      <div class="card hawk">
+        <div class="av"><img src="portraits/collins.png"></div>
+        <div class="ci"><div class="nmline"><span class="nm"><!--pnid:zBGQWOe3tzcyLn2jQwJhCQ-->Susan Collins</span><span class="cn"><!--pnid:hxnX0X3ODjzZwAEyIGiDhN-->柯林斯</span><span class="vb nv"><!--pnid:T5A2z88MUCGkDm7WkcQVao-->非票·波士顿</span><span class="lean hawk"><!--pnid:TbemvWRIggBfZGmVMShbK8-->鹰</span></div>
+        <div class="role"><span class="dt"><!--pnid:3QkRlig36tBdJnfrt8MaCD-->9/22</span><!--pnid:XvZ3wFk1feOrgnP66nD6Cw--> 领英发文</div>
+        <div class="q"><!--pnid:VwXGaKhhDP68uDaIfakVvO-->挺加息："劳动力市场更稳固后，货币政策可专注及时回归价格稳定；略偏紧利率将确保通胀持续回到目标。"<span class="drift"><!--pnid:Qfgz65MTxBGCV8DCxEneh4-->▲ 较会前中性转鹰</span></div></div>
+      </div>
+      <div class="card hawk">
+        <div class="av"><img src="portraits/schmid.png"></div>
+        <div class="ci"><div class="nmline"><span class="nm"><!--pnid:hrQ0Z2iEX53nWdySFIP1zh-->Jeffrey Schmid</span><span class="cn"><!--pnid:m34OoX4gOOU1tgdTHabypW-->施密德</span><span class="vb nv"><!--pnid:iibE0FItZ6ufYNbwZkY5JQ-->非票·堪萨斯城</span><span class="lean hawk"><!--pnid:F0OqIPUyGK2Uwv3uOO1uTE-->鹰</span></div>
+        <div class="role"><span class="dt"><!--pnid:j3Us4pPTrb3bzHB7mY7Hhc-->9/18</span><!--pnid:3TIoEl1H3Ijd0r1YRgJZjW--> 科罗拉多活动</div>
+        <div class="q"><!--pnid:BebTaJ628qCY8tFarhIEb3-->支持本周加息，"美联储在通胀上仍有工作要做"；通胀问题"不只是能源"——延续一贯强硬。</div></div>
+      </div>
+      <div class="card hawk">
+        <div class="av"><img src="portraits/barr.png"></div>
+        <div class="ci"><div class="nmline"><span class="nm"><!--pnid:WE5EYs1WDJgGhlFqPfeK88-->Michael Barr</span><span class="cn"><!--pnid:5MwQLGl6Ud9smVvZkeUPJd-->巴尔</span><span class="vb v"><!--pnid:DARqOOydOo6v6Vw0N63vZw-->票委·理事</span><span class="lean hawk"><!--pnid:d8SXJKRRbrCHfYABvw8Cej-->鹰</span></div>
+        <div class="role"><span class="dt"><!--pnid:4r6a3sSIczQKSGNMBGygYL-->9/23</span><!--pnid:2w493IWTEqNhu67uDXE67k--> 芝加哥（住房政策演讲）</div>
+        <div class="q"><!--pnid:sC1J5aEWfzLRORjvr2H6Xv-->"基准情形下，进一步的政策调整很可能是必要的"；经济强劲但通胀回落不够快、达标风险上升，承认此前政策"错位"。AI 鹰鸽指标 2.8。<span class="drift"><!--pnid:MXHNe4THiKSqy3Kkr5Ky6j-->▲ 首位会后加码的票委理事</span></div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="opstrip">
+  <span class="hd"><!--pnid:endYtZUEgHzd09ikUR8etm-->操作 / 监管（票委，非政策方向）</span>
+  <b><!--pnid:tZSNeqsLenYFqOpxfN5yZH-->Williams 威廉姆斯</b><!--pnid:NKk4UDI4DOHgh4GibZdc9V-->（纽约·9/22）：美债与回购转向中央清算"快于预期"、准备金框架高度有效；&nbsp;
+  <b><!--pnid:UGtjx95EuPjWoYIuP4ighO-->Jefferson 杰斐逊</b><!--pnid:0VUn1R9NOD3RzJpmV0CyU6-->（副主席·9/22）：贴现窗口随时准备提供流动性；&nbsp;
+  <b><!--pnid:OasB8sBHaG1VEzwGemob6y-->Bowman 鲍曼</b><!--pnid:8a9PRn0Lt2945k1TZr6IpX-->（监管副主席·9/18）：未来数周敲定压力测试框架最终修订。
+</div>
+
+<div class="legend">
+  <span class="it"><span class="sw hawk"></span><!--pnid:nvWlkQAJnF4o4QB4kAUCXw-->鹰派</span>
+  <span class="it"><span class="sw hawk2"></span><!--pnid:YIZlIbGk8hMXgGLiappSrl-->偏鹰</span>
+  <span class="it"><span class="sw amber"></span><!--pnid:gSWk872pbzKv2BaZB83lZE-->中偏鹰</span>
+  <span class="it"><span class="sw neu"></span><!--pnid:mRqp5XNfYpniRsND6jYIcc-->中性</span>
+  <span class="it"><span class="sw dove"></span><!--pnid:d9ug00QFRbsBXP0kT6kHTy-->中偏鸽 / 鸽</span>
+  <span class="it"><span class="sw op"></span><!--pnid:U1ptAoZ9i3uUYl7KQVFalx-->操作 / 监管</span>
+  <span class="it"><span class="vb v" style="font-size:10px"><!--pnid:UWQpLfgpIGxzQoOCmMRPSq-->票委</span><!--pnid:Rk9MZx4dv8t3RwpwFcfd94--> 2026 有投票权</span>
+  <span class="it"><span class="vb nv" style="font-size:10px"><!--pnid:AwkEtKFXjYDBjiaSw2k8H9-->非票</span><!--pnid:WLX3nS7S2vb23saU6uTkJa--> 2026 参会不投票（候补）</span>
+</div>
+
+<div class="footer"><!--pnid:4uWMMgGROfcmA9xydffY0e-->
+  美联储官员立场全景 · 9·16 加息前后 · 2026/09 &nbsp;|&nbsp; 数据源：《美国利率跟踪-V2·联储讲话》（人工维护、更新至 9/19）+ Bloomberg《Fed Watch》（9/16–9/22）<br>
+  <b><!--pnid:GdJAZslij88JhWGPcCy6IF-->2026 票委 12 席</b><!--pnid:Ux3R2Kt2rJf5HyvzG27xVV-->：理事会 7（沃什主席 / 杰斐逊 副主席 / 鲍曼 监管副主席 / 鲍威尔 理事 / 巴尔 / 库克 / 沃勒）+ 纽约威廉姆斯（FOMC 副主席）+ 轮值 哈马克·卡什卡里·洛根·保尔森；里士满 Barkin、波士顿 Collins、圣路易斯 Musalem、芝加哥 Goolsbee、堪萨斯城 Schmid 2026 年为非票委（候补）<br>
+  <b><!--pnid:AzCHIWIUqRMKmhdfoVNy4u-->头像均为 AI 半写实插画，非真实肖像</b><!--pnid:J3qpqmEJzUgyb8inABvotv-->；倾向着色据其当期表态措辞与 V2 跟踪表"最新倾向"归纳，非官方评级 &nbsp;|&nbsp; 9/5–9/17 为议息静默期，期间官员不公开谈政策
+</div>
+
+</body>
+</html>
