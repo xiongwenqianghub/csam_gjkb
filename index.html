@@ -107,22 +107,22 @@
 </div>
 
 <div class="tabbar" role="tablist">
-  <button class="tab active" data-group="asset" data-target="t1" role="tab">黄金铜油煤宏观周期<small>2026-11-22</small></button>
-  <button class="tab" data-group="asset" data-target="t2" role="tab">恒生科技主线<small>2026-08-14</small></button>
-  <button class="tab" data-group="asset" data-target="t3" role="tab">费城半导体主线<small>2026-08-11</small></button>
-  <button class="tab" data-group="asset" data-target="t4" role="tab">汇丰渣打</button>
-  <button class="tab ext" data-group="asset" data-target="t5" role="tab">地产高频数据<small>外链</small></button>
-  <button class="tab" data-group="strategy" data-target="t6" role="tab">周期股四象限投资框架<small>2026-11-21</small></button>
-  <button class="tab" data-group="periodic" data-target="t7" role="tab">南方跨境ETF日报<small>2026-11-30</small></button>
-  <button class="tab" data-group="periodic" data-target="t8" role="tab">美股ETF周度复盘<small>2026-11-29</small></button>
-  <button class="tab" data-group="periodic" data-target="t9" role="tab">美国策略周报<small>2026-11-15</small></button>
-  <button class="tab ext" data-group="periodic" data-target="t10" role="tab">境外固收定期报告<small>外链</small></button>
+  <button class="tab" data-group="asset" data-target="t1" role="tab" title="黄金铜油煤宏观周期 · 约 1.3 MB">黄金铜油煤宏观周期<small>2026-11-22</small></button>
+  <button class="tab" data-group="asset" data-target="t2" role="tab" title="恒生科技主线 · 约 1.2 MB">恒生科技主线<small>2026-08-14</small></button>
+  <button class="tab active" data-group="asset" data-target="t3" role="tab" title="费城半导体主线 · 约 239 KB">费城半导体主线<small>2026-08-11</small></button>
+  <button class="tab" data-group="asset" data-target="t4" role="tab" title="汇丰渣打 · 约 336 KB">汇丰渣打</button>
+  <button class="tab ext" data-group="asset" data-target="t5" role="tab" title="地产高频数据">地产高频数据<small>外链</small></button>
+  <button class="tab" data-group="strategy" data-target="t6" role="tab" title="周期股四象限投资框架 · 约 1.1 MB">周期股四象限投资框架<small>2026-11-21</small></button>
+  <button class="tab" data-group="periodic" data-target="t7" role="tab" title="南方跨境ETF日报 · 约 92 KB">南方跨境ETF日报<small>2026-11-30</small></button>
+  <button class="tab" data-group="periodic" data-target="t8" role="tab" title="美股ETF周度复盘 · 约 645 KB">美股ETF周度复盘<small>2026-11-29</small></button>
+  <button class="tab" data-group="periodic" data-target="t9" role="tab" title="美国策略周报 · 约 8.2 MB">美国策略周报<small>2026-11-15</small></button>
+  <button class="tab ext" data-group="periodic" data-target="t10" role="tab" title="境外固收定期报告">境外固收定期报告<small>外链</small></button>
 </div>
 
 <div class="stage">
-  <div class="pane active loaded" id="t1" role="tabpanel"><div class="loader">加载看板…</div><iframe data-src="boards/macro_cycle.html" title="黄金铜油煤宏观周期"></iframe></div>
+  <div class="pane" id="t1" role="tabpanel"><div class="loader">加载看板…</div><iframe data-src="boards/macro_cycle.html" title="黄金铜油煤宏观周期"></iframe></div>
   <div class="pane" id="t2" role="tabpanel"><div class="loader">加载看板…</div><iframe data-src="boards/hengtai.html" title="恒生科技主线"></iframe></div>
-  <div class="pane" id="t3" role="tabpanel"><div class="loader">加载看板…</div><iframe data-src="boards/sox.html" title="费城半导体主线"></iframe></div>
+  <div class="pane active" id="t3" role="tabpanel"><div class="loader">加载看板…</div><iframe data-src="boards/sox.html" title="费城半导体主线"></iframe></div>
   <div class="pane" id="t4" role="tabpanel"><div class="loader">加载看板…</div><iframe data-src="boards/hsbc.html" title="汇丰渣打"></iframe></div>
   <div class="pane" id="t5" role="tabpanel"><div class="loader">加载看板…</div><iframe data-src="https://a512ab6c8df86202a.app.workbuddy.host/?sharecode=DE5NGS3JSA" title="地产高频数据" referrerpolicy="no-referrer"></iframe></div>
   <div class="pane" id="t6" role="tabpanel"><div class="loader">加载看板…</div><iframe data-src="boards/cyclical_quadrant.html" title="周期股四象限投资框架"></iframe></div>
@@ -135,6 +135,42 @@
 
 <script>
 (function(){
+
+  var sizes = {"boards/cross_border_etf_daily.html": 94311, "https://xiongwenqianghub.github.io/csam_gjkb/boards/cross_border_etf_daily.html": 94311, "boards/us_etf_weekly.html": 660909, "https://xiongwenqianghub.github.io/csam_gjkb/boards/us_etf_weekly.html": 660909, "boards/macro_cycle.html": 1355368, "https://xiongwenqianghub.github.io/csam_gjkb/boards/macro_cycle.html": 1355368, "boards/cyclical_quadrant.html": 1118286, "https://xiongwenqianghub.github.io/csam_gjkb/boards/cyclical_quadrant.html": 1118286, "boards/us_strategy_weekly.html": 8570320, "https://xiongwenqianghub.github.io/csam_gjkb/boards/us_strategy_weekly.html": 8570320, "boards/hengtai.html": 1269777, "https://xiongwenqianghub.github.io/csam_gjkb/boards/hengtai.html": 1269777, "boards/sox.html": 245009, "https://xiongwenqianghub.github.io/csam_gjkb/boards/sox.html": 245009, "boards/hsbc.html": 343974, "https://xiongwenqianghub.github.io/csam_gjkb/boards/hsbc.html": 343974};
+  function humanSize(n){
+    if(!n) return '';
+    return n < 1048576 ? Math.round(n/1024) + ' KB' : (n/1048576).toFixed(1) + ' MB';
+  }
+  var pending = Array.prototype.slice.call(document.querySelectorAll('iframe[data-src]'))
+    .map(function(f){ return f.dataset.src; })
+    .filter(function(s){ return s.indexOf('boards/') >= 0 && s.indexOf('://') === -1; })
+    .sort(function(a,b){ return (sizes[a]||0) - (sizes[b]||0); });
+  var busy = false, controller = null, pausedUntil = 0;
+  function dropFromQueue(src){
+    var i = pending.indexOf(src);
+    if(i >= 0) pending.splice(i, 1);
+  }
+  function pump(){
+    if(busy || !pending.length || Date.now() < pausedUntil) return;
+    var src = pending.shift();
+    busy = true;
+    controller = window.AbortController ? new AbortController() : null;
+    var opts = {credentials:'omit'};
+    if(controller) opts.signal = controller.signal;
+    fetch(src, opts).catch(function(){}).then(function(){
+      busy = false;
+      controller = null;
+      setTimeout(pump, 150);
+    });
+  }
+  // 用户点击时让出带宽：中止当前预取并暂停 20 秒，避免与正在看的看板抢带宽
+  function yieldToUser(){
+    if(controller){ try{ controller.abort(); }catch(e){} controller = null; }
+    pausedUntil = Date.now() + 20000;
+    setTimeout(pump, 20000);
+  }
+  if(window.fetch && window.setTimeout) setTimeout(pump, 2500);
+
   var groups = Array.prototype.slice.call(document.querySelectorAll('.group'));
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   var panes = Array.prototype.slice.call(document.querySelectorAll('.pane'));
@@ -143,7 +179,23 @@
   function load(pane){
     var f = pane.querySelector('iframe');
     if(f && !f.src && f.dataset.src){
-      f.src = f.dataset.src;
+      var src = f.dataset.src;
+      dropFromQueue(src);
+      yieldToUser();
+      var loader = pane.querySelector('.loader');
+      var sz = sizes[src] || 0;
+      if(loader){
+        loader.textContent = sz
+          ? '正在加载看板（' + humanSize(sz) + '）… 大文件在跨境链路下可能需要 1 分钟以上'
+          : '正在加载外部看板…';
+        setTimeout(function(){
+          if(!pane.classList.contains('loaded'))
+            loader.textContent = '仍在加载，请稍候…（可先浏览其他看板）';
+        }, 12000);
+      }
+      // 外链看板常因第三方长连接不触发 onload，8 秒后强制撤掉遮罩
+      if(!sz) setTimeout(function(){ pane.classList.add('loaded'); }, 8000);
+      f.src = src;
       f.onload = function(){ pane.classList.add('loaded'); };
     }
   }
